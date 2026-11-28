@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>Hello Glifford</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  padding: 20px;
+  background:
+    radial-gradient(circle at top left, #4338ca, transparent 40%),
+    radial-gradient(circle at bottom right, #0d9488, transparent 40%),
+    #0b1020;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: rgba(124,108,255,0.15);
+  color: #c4b5fd;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  margin: 25px auto;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  box-shadow: 0 10px 30px rgba(124,58,237,0.4);
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+h1 span {
+  display: block;
+  color: #a5b4fc;
+  margin-top: 5px;
+}
+
+p {
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin: 20px 0 25px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #0b1020;
+  background: linear-gradient(135deg, #a78bfa, #5eead4);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="badge">✦ YOUR MINI APP</div>
+
+  <div class="avatar">👋</div>
+
+  <h1>Hello <span>Glifford</span></h1>
+
+  <p id="message">
+    A little welcome, wrapped in a fresh look.<br>
+    Tap below to get started.
+  </p>
+
+  <button id="startBtn">Get Started ✨</button>
+
+  <div class="footer">Made for Telegram</div>
+
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+
+tg.ready();
+tg.expand();
+
+try {
+  tg.setHeaderColor("#0b1020");
+  tg.setBackgroundColor("#0b1020");
+} catch(e) {}
+
+document.getElementById("startBtn").onclick = function() {
+
+  if (tg.HapticFeedback) {
+    tg.HapticFeedback.impactOccurred("light");
+  }
+
+  document.getElementById("message").innerHTML =
+    "You're all set, Glifford! 🎉<br>Thanks for stopping by.";
+
+  this.innerHTML = "You're Welcome ✓";
+  this.disabled = true;
+  this.style.opacity = "0.8";
+};
+</script>
+
+</body>
+</html>
